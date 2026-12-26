@@ -45,3 +45,17 @@ svg.dg{width:100%;height:auto;display:block;margin:10px 0}
 .btn.ghost:disabled{background:#f1f3f5;color:#a3acb7}
 table.ss .how{font-size:13px;color:#445;margin-top:4px}
 .foot-tools{margin-top:20px;border-top:1px solid #e3e6ea;padding-top:10px}
+.banner{background:#eef3fb;border:1px solid #b9cbe0;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.banner.err{background:#fdecea;border-color:#d1453b}
+.link{background:none;border:0;color:#1f4f9e;text-decoration:underline;font-size:13px;padding:6px 0;cursor:pointer}
+.lesson.cpl{border-color:#14365c;background:#f4f7fb}
+.can{background:#eaf7ee;border-radius:10px;padding:10px 12px;margin:14px 0;text-align:left}
+.watch{background:#fff7e6;border-radius:10px;padding:10px 12px;margin:14px 0;font-size:14px}
+.cur{margin:14px 0 4px;border:1px dashed #c5ced8;border-radius:10px;padding:0 12px;background:#fafbfc}
+.cur summary{cursor:pointer;font-weight:600;font-size:14px;color:#1f4f9e;padding:9px 0;list-style:none}
+.cur summary::-webkit-details-marker{display:none}
+.cur summary:before{content:"+ "}.cur[open] summary:before{content:"– "}
+.cur div{font-size:15px;padding:0 0 10px}
+.defq{display:block;font-weight:400;margin-top:6px;font-size:16px}
+textarea.bk{font-size:12px;font-family:ui-monospace,monospace;margin:6px 0}
+.filebtn{display:inline-block}.filebtn input{display:none}

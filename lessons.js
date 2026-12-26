@@ -2,7 +2,7 @@
 // For updates: bump CONTENT_VERSION here AND the CACHE name in sw.js.
 // Item types: teach | mcq | word | sort | write
 // Every scored item has an id (used by review) and a dp (study-design dot point tag).
-var CONTENT_VERSION = "1.0.0";
+var CONTENT_VERSION = "1.1.0";
 
 var DIAGRAM_TREE = `
 <svg viewBox="0 0 340 400" class="dg" role="img" aria-label="Decision tree for identifying the type of business">
@@ -2661,7 +2661,7 @@ ${DIAGRAM_CULTURE}
 <tr><td>Suppliers</td><td>Bigger or new orders</td><td>Lost contracts, e.g. if inputs are sourced overseas</td></tr>
 <tr><td>General community</td><td>New local jobs; less pollution</td><td>Local job losses; closure of a local site</td></tr></table>`},
 {t:"mcq", id:"L46q1", q:"A manufacturer moves production overseas. Which stakeholder group is most likely to suffer from local job losses even though they don't work there or buy from it?",
- opts:["The general community","Its customers","Its owners","Its suppliers"],
+ opts:["The general community","Its local customers","Its owners and shareholders","Its overseas suppliers"],
  a:0, fb:"The general community is affected by the business without working for it or buying from it."},
 {t:"mcq", id:"L46q2", q:"A supermarket switches to sourcing its milk from one large overseas dairy. Which stakeholder group is most directly harmed?",
  opts:["Its existing local dairy suppliers","Its shareholders, through lower costs","Its customers, through lower prices","Its managers, through new skills"],
@@ -2737,4 +2737,313 @@ ${DIAGRAM_CULTURE}
 
 ];
 
-if (typeof module !== "undefined") module.exports = { LESSONS, CONTENT_VERSION };
+/* =====================================================================
+   v1.1.0 ADDITIONS (Lab Learning Architecture v0.7)
+   CHECKPOINT · GLOSSARY (vocabulary practice) · CURIOUS NOTES · "YOU CAN NOW"
+   Existing lesson and question IDs are unchanged, so student progress carries over.
+   ===================================================================== */
+var TABLE_TERMS = `<table class="mc"><tr><th>Family</th><th>Command term</th><th>What it asks for</th></tr>
+<tr><td rowspan="4"><b>Say what it is</b></td><td>Identify</td><td>Name it</td></tr>
+<tr><td>Outline</td><td>Brief overview of the main points</td></tr>
+<tr><td>Describe</td><td>Its features or characteristics</td></tr>
+<tr><td>Define</td><td>Precise meaning, without using the word itself</td></tr>
+<tr><td rowspan="2"><b>Say how or why</b></td><td>Explain</td><td>How or why, with the link (because… so…)</td></tr>
+<tr><td>Analyse</td><td>The parts and how they relate: cause and effect</td></tr>
+<tr><td rowspan="2"><b>Set two things side by side</b></td><td>Distinguish</td><td>Differences only, each referring to both</td></tr>
+<tr><td>Compare</td><td>Similarities <i>and</i> differences</td></tr>
+<tr><td rowspan="2"><b>Weigh it up</b></td><td>Discuss</td><td>Strengths and weaknesses; no judgement needed</td></tr>
+<tr><td>Evaluate</td><td>Strengths and weaknesses, then a judgement backed by evidence</td></tr>
+<tr><td rowspan="2"><b>Recommend</b></td><td>Propose</td><td>Put forward a strategy and what it would involve</td></tr>
+<tr><td>Justify</td><td>Reasons it is a good choice, using evidence</td></tr></table>`;
+
+var CHECKPOINT_1 = { id:"CP1", cp:{overall:0.85, group:0.75}, unit:"U3 AOS2", title:"Command terms", mins:15, dp:"command terms",
+  terms:["all twelve so far"],
+  steps:[
+{t:"teach", h:"Why a checkpoint now",
+ body:`<p>You have now met twelve command terms. Students lose more marks by answering the wrong command term than by not knowing the content. Examiners say this in almost every report.</p>
+<p>Learned as twelve separate rules, they blur together. Seen as <b>five families</b>, they are manageable. This checkpoint shows the families, gives you a rule of thumb for each confusable pair, then checks you can tell them apart in questions you haven't seen.</p>`},
+{t:"teach", h:"Five families", body:TABLE_TERMS},
+{t:"mcq", id:"CP1q1", g:"what", q:"Which command term asks you only to <b>name</b> something?",
+ opts:["Identify","Outline","Describe","Define"], a:0,
+ fb:"Identify = name it. Outline gives a brief overview, describe gives features, define gives the precise meaning."},
+{t:"teach", h:"Rule of thumb: how far to go",
+ body:`<p class="contrast"><b>Identify → outline → describe</b>: each one goes a step further. Name it; then the main points briefly; then its features.</p>
+<p class="contrast"><b>Describe → explain → analyse</b>: describe says <i>what</i> it is like; explain says <i>how or why</i> (with a link); analyse shows <i>how the parts relate</i> (cause and effect between them).</p>
+<p>Use the marks as a guide to length: a 2-mark outline is about two sentences.</p>`},
+{t:"mcq", id:"CP1q2", g:"how", q:"“Explain” differs from “describe” because explain needs:",
+ opts:["the link: how or why one thing leads to another","a list of the features or characteristics it has","a final judgement backed by evidence from the case","at least one similarity and at least one difference"], a:0,
+ fb:"Describe gives features. Explain adds the <b>because… so…</b> link. A judgement belongs to evaluate; similarities and differences to compare."},
+{t:"teach", h:"Rule of thumb: two things side by side",
+ body:`<p class="contrast"><b>Distinguish</b> = differences only. <b>Compare</b> = similarities <i>and</i> differences.</p>
+<p>For both: every difference must mention <b>both</b> things. Use <i>whereas</i>.</p>
+<p class="non">“Mediation uses a neutral third party.” (one side only: not a difference)</p>
+<p class="goodex">“In mediation the parties make the decision, whereas in arbitration the third party does.”</p>`},
+{t:"teach", h:"Rule of thumb: weighing up and recommending",
+ body:`<p class="contrast"><b>Discuss</b> = strengths and weaknesses. <b>Evaluate</b> = the same, <i>plus</i> a judgement backed by case evidence.</p>
+<p class="contrast"><b>Justify</b> = reasons it is a good choice (benefits only). It is <i>not</i> strengths and weaknesses.</p>
+<p class="contrast"><b>Propose</b> = put a strategy forward <i>and</i> say what it would involve. Naming it isn't enough.</p>`},
+{t:"mcq", id:"CP1q3", g:"weigh", q:"A student answers an <i>evaluate</i> question with two strengths and two weaknesses, and stops. What is missing?",
+ opts:["A judgement about its value, backed by case evidence","A definition of the strategy at the start of the answer","At least one similarity with another strategy as well","A description of what the strategy would involve doing"], a:0,
+ fb:"Evaluate = discuss + a judgement. Without the judgement it can't get full marks."},
+{t:"teach", h:"Now on your own",
+ body:`<p>Twenty questions, spread evenly across the five families. You need <b>85%</b> right first time, and no family below 75%. A good total can't hide a weak family.</p>`},
+/* --- the check: four per family --- */
+{t:"mcq", id:"CP1q4", g:"what", q:"“Outline the role of a union.” (2 marks). Which response best fits?",
+ opts:["A union represents employees, e.g. negotiating their pay and conditions and representing them in disputes.","A union.","Unions represent employees, whereas employer associations represent employers in the workplace.","Unions are important because without them employees would have much less bargaining power."], a:0,
+ fb:"Outline = a brief overview of the main points. One option just names it (identify); one is a difference (distinguish); one argues importance."},
+{t:"mcq", id:"CP1q5", g:"what", q:"Which is the best <b>definition</b> of market share?",
+ opts:["A business's sales as a percentage of total sales in its market","When a business has a share of the market it competes in","The total sales a business makes over the course of a year","The number of customers a business has in its own market"], a:0,
+ fb:"Define = precise meaning without using the word. One is circular; the others measure something else."},
+{t:"sort", id:"CP1s1", g:"what", q:"Which command term does each response best fit?",
+ buckets:["Identify","Describe","Define"],
+ items:[["“Sole trader.”",0],["“One owner, who keeps the profit, makes the decisions and has unlimited liability.”",1],["“Efficiency is how well a business uses its resources to produce output with minimal waste.”",2],["“Consultative.”",0]]},
+{t:"mcq", id:"CP1q6", g:"what", q:"“Describe the autocratic management style.” Which response best fits?",
+ opts:["The manager decides alone, communication is one-way, and staff are told what to do.","Autocratic is one of the five management styles in the study design, with persuasive.","The autocratic style is a good choice in a crisis because decisions are made quickly.","An autocratic manager is a manager who manages in an autocratic way at all times."], a:0,
+ fb:"Describe = features. The others classify, argue a strength, or go round in a circle."},
+{t:"mcq", id:"CP1q7", g:"how", q:"“Explain how training could improve efficiency.” Which response best fits?",
+ opts:["Trained staff make fewer errors, so less material is wasted for the same output.","Training is where employees learn new skills, either on or off the job.","Training improves efficiency, which is a very important business objective.","Training and efficiency are both important parts of running a business."], a:0,
+ fb:"Only the first gives the link: training → fewer errors → less waste → efficiency."},
+{t:"mcq", id:"CP1q8", g:"how", q:"“Analyse the relationship between the participative style and interpersonal skills.” Which is analysis?",
+ opts:["Because staff share decisions, the manager relies on interpersonal skills to handle disagreement.","The participative style has the advantage of high morale but is slow to reach a decision.","Interpersonal skill is the ability to relate to others; participative means shared decisions.","Participative is a management style, and interpersonal is one of the management skills."], a:0,
+ fb:"Analyse = how the parts relate. Two definitions side by side, or strengths and weaknesses, are not analysis."},
+{t:"sort", id:"CP1s2", g:"how", q:"Describe, explain or analyse?",
+ buckets:["Describe","Explain","Analyse"],
+ items:[["“The FWC sets awards, approves agreements and resolves disputes.”",0],["“Turnover fell, so recruitment costs fell, which lifted profit.”",1],["“Because laissez-faire hands over decisions, the manager depends on delegation.”",2]]},
+{t:"mcq", id:"CP1q9", g:"how", q:"Which word most often turns a description into an explanation?",
+ opts:["because","whereas","overall","however"], a:0,
+ fb:"<i>Because</i> (or <i>so</i>, <i>which means</i>) adds the causal link. <i>Whereas</i> signals a difference; <i>overall</i> a judgement; <i>however</i> a contrast."},
+{t:"mcq", id:"CP1q10", g:"side", q:"“Distinguish between redundancy and dismissal.” Which response best fits?",
+ opts:["In redundancy the job is no longer needed, whereas in dismissal the employee's conduct or performance is the reason.","Both redundancy and dismissal are types of termination that are decided on by the business rather than the employee.","Redundancy happens when the business no longer needs the job to be done by anyone, e.g. after new technology.","Dismissal happens when an employee is let go because of misconduct or poor performance, after warnings."], a:0,
+ fb:"Distinguish = differences, each referring to both. One gives a similarity; two describe only one side."},
+{t:"mcq", id:"CP1q11", g:"side", q:"A <i>compare</i> answer gives two clear differences and nothing else. What is missing?",
+ opts:["A similarity","A judgement","A definition","A case example"], a:0,
+ fb:"Compare = similarities and differences."},
+{t:"sort", id:"CP1s3", g:"side", q:"Which command term is each question asking for?",
+ buckets:["Distinguish","Compare"],
+ items:[["Show only how two things differ",0],["Show how two things are alike and how they differ",1],["“A similarity is… A difference is…”",1],["“X is…, whereas Y is…” and nothing in common",0]]},
+{t:"mcq", id:"CP1q12", g:"side", q:"Which sentence is a genuine difference between official and real culture?",
+ opts:["Official culture is what management states, whereas real culture is what staff actually do.","Official culture is found in the mission statement, the logo and the dress code.","Real culture is shown in how employees behave towards customers each day.","Both are parts of corporate culture and both affect whether objectives are met."], a:0,
+ fb:"Only the first refers to both sides in one difference."},
+{t:"mcq", id:"CP1q13", g:"weigh", q:"Which answer is a <i>discuss</i>, not an <i>evaluate</i>?",
+ opts:["One advantage and a different disadvantage, with no final verdict","One advantage, one disadvantage, then a verdict using case evidence","Three benefits that show why the strategy is a good choice","A strategy, what it would involve, and the reasons it would work"], a:0,
+ fb:"Discuss = both sides, no judgement required. The second is evaluate; the third is justify; the fourth is propose and justify."},
+{t:"mcq", id:"CP1q14", g:"weigh", q:"Which judgement would earn the mark in an <i>evaluate</i> answer?",
+ opts:["Overall it suits Kerr Kitchens, because the apprentices are new and kitchen work carries safety risks.","Overall the advantages outweigh the disadvantages, so the style is the most appropriate one.","Overall I believe this is a good management style because I like how it works.","Overall it has both strengths and weaknesses that the manager should think about."], a:0,
+ fb:"The judgement must rest on evidence from the case. General, opinion-only and no-judgement endings don't earn it."},
+{t:"sort", id:"CP1s4", g:"weigh", q:"Discuss, evaluate or justify?",
+ buckets:["Discuss","Evaluate","Justify"],
+ items:[["Strengths and weaknesses, no verdict",0],["Strengths and weaknesses, then a verdict backed by evidence",1],["Only the reasons why it is a good choice",2]]},
+{t:"mcq", id:"CP1q15", g:"weigh", q:"A student discussing PRP writes: “It motivates in the short term, but it doesn't motivate in the long term.” What is the problem?",
+ opts:["Double dipping: the weakness just reverses the strength","The answer needed a definition of PRP before the points","Discuss questions need a final judgement at the end","PRP is a motivation theory, not a strategy"], a:0,
+ fb:"A genuinely different weakness might be unhealthy competition between staff."},
+{t:"mcq", id:"CP1q16", g:"rec", q:"“Propose one strategy.” Which response is a proposal, not just a name?",
+ opts:["Fund an off-site barista course for all new staff in their first month.","Training.","Training is spending on improving employees' skills.","Training has both advantages and disadvantages."], a:0,
+ fb:"Propose = put a strategy forward and say what it would involve."},
+{t:"mcq", id:"CP1q17", g:"rec", q:"Which sentence <b>justifies</b> a proposal for Harbour Hotel (staff left because they felt unsupported)?",
+ opts:["It tackles the reason staff gave for leaving, so fewer should resign.","However, a support program would cost the hotel time and money.","A support strategy is help for work-related or personal issues.","Support strategies are one of the five motivation strategies."], a:0,
+ fb:"Justify = reasons and benefits, using case evidence. A weakness, a definition or a classification is not justification."},
+{t:"sort", id:"CP1s5", g:"rec", q:"Propose or justify?",
+ buckets:["Propose","Justify"],
+ items:[["“Introduce a mentor for every new apprentice.”",0],["“Because exit surveys show staff felt unsupported, this targets the cause.”",1],["“Run weekly team meetings to gather ideas before deciding.”",0],["“This should lower turnover, cutting recruitment costs.”",1]]},
+{t:"mcq", id:"CP1q18", g:"rec", q:"What is the main mistake in a <i>justify</i> answer that lists a strategy's disadvantages?",
+ opts:["Justify asks only for reasons it is a good choice","Justify asks for a definition of the strategy","Justify asks for a comparison with another strategy","Justify asks for a judgement about its value"], a:0,
+ fb:"Strengths and weaknesses belong to discuss and evaluate. Justify argues for the choice."},
+{t:"teach", h:"Checkpoint done",
+ body:`<p>You can now tell twelve command terms apart and answer each one the way the examiners expect. That matters for every remaining lesson, and for every extended response in the exam.</p>`}
+]};
+var CP_GROUPS = {what:"Say what it is (identify, outline, describe, define)", how:"Say how or why (explain, analyse)", side:"Side by side (distinguish, compare)", weigh:"Weigh it up (discuss, evaluate)", rec:"Recommend (propose, justify)"};
+(function(){var i=LESSONS.findIndex(function(L){return L.id==="L15";});LESSONS.splice(i+1,0,CHECKPOINT_1);})();
+
+/* ---------- GLOSSARY for vocabulary practice (term, definition, taught in, confusable group) ---------- */
+var GLOSSARY = [
+["sole trader","A business owned by one person, who has unlimited liability","L1","type",["sole trader","sole-trader"]],
+["partnership","A business owned by two or more people who share profits, decisions and debts","L1","type"],
+["private limited company","A company (Pty Ltd) whose shares are not offered to the public","L1","type",["private limited company","pty ltd","private company"]],
+["public listed company","A company whose shares are traded on a stock exchange","L1","type",["public listed company","publicly listed company","public company"]],
+["social enterprise","A business that trades to achieve a social purpose and reinvests most of its profit in it","L1","type"],
+["government business enterprise","A business owned by government that sells goods or services commercially","L1","type",["government business enterprise","gbe"]],
+["unlimited liability","An owner's personal assets can be taken to pay the business's debts","L1","liab"],
+["limited liability","An owner can lose only the money they put into the business","L1","liab"],
+["profit","What is left when expenses are subtracted from revenue","L2","obj"],
+["market share","A business's sales as a percentage of total sales in its market","L2","obj"],
+["efficiency","How well a business uses its resources to produce output with minimal waste","L2","ee"],
+["effectiveness","The extent to which a business achieves its objectives","L2","ee"],
+["business objective","A goal a business sets out to achieve within a set time","L2","obj",["business objective","objective"]],
+["stakeholder","An individual or group with an interest in, or affected by, a business","L3","stake"],
+["general community","People affected by a business who are not buying from it","L3","stake",["general community","community"]],
+["autocratic","Style: the manager decides alone and tells staff, with one-way communication","L4","style",["autocratic"]],
+["persuasive","Style: the manager decides alone, then tries to convince staff it is right","L4","style",["persuasive"]],
+["consultative","Style: the manager asks staff for input before deciding, but makes the final decision","L4","style",["consultative"]],
+["participative","Style: the manager and employees make decisions together","L4","style",["participative"]],
+["laissez-faire","Style: the manager sets broad goals and staff make the decisions","L4","style",["laissez-faire","laissez faire","laissezfaire"]],
+["centralised","Decision-making kept with the manager","L4","dec",["centralised","centralized"]],
+["decentralised","Decision-making shared with or passed to employees","L4","dec",["decentralised","decentralized"]],
+["delegation","Giving an employee authority and responsibility for a task, while the manager stays accountable","L6","skill",["delegation","delegating"]],
+["planning","Setting objectives and deciding the steps needed to achieve them","L6","skill"],
+["decision-making","Identifying a goal or problem, weighing the alternatives and choosing the best one","L6","skill",["decision-making","decision making","decisionmaking"]],
+["interpersonal skills","The ability to relate to others, build relationships and handle conflict","L6","skill",["interpersonal skills","interpersonal","interpersonal skill"]],
+["leadership","The ability to influence, inspire and guide others towards objectives","L6","skill"],
+["communication","The transfer of information between people so that it is understood","L6","skill"],
+["corporate culture","The shared values, beliefs and behaviours of the people in a business","L8","cult",["corporate culture","culture"]],
+["official culture","The culture management states the business has, e.g. in a values statement","L8","cult"],
+["real culture","The culture shown in how people actually behave day to day","L8","cult"],
+["human resource management","Managing the relationship between a business and its employees to achieve objectives","L9","hr",["human resource management","hrm","hr management"]],
+["motivation","What drives a person to act and keep putting in effort","L10","mot"],
+["self-actualisation","Maslow's highest need: reaching one's full potential","L10","maslow",["self-actualisation","self actualisation","self-actualization","self actualization"]],
+["esteem needs","Maslow's needs for recognition, status and respect","L10","maslow",["esteem needs","esteem"]],
+["clarity","Goal Setting principle: the goal is specific and measurable, with a deadline","L11","gs"],
+["challenge","Goal Setting principle: the goal stretches staff but is achievable","L11","gs"],
+["commitment","Goal Setting principle: staff accept the goal, often by helping set it","L11","gs"],
+["task complexity","Goal Setting principle: complex goals get enough time, training or smaller steps","L11","gs"],
+["drive to acquire","Four Drive Theory: the drive to gain things of value, including status","L12","drive"],
+["drive to bond","Four Drive Theory: the drive to form relationships and belong","L12","drive"],
+["drive to learn","Four Drive Theory: the drive to satisfy curiosity and master new things","L12","drive",["drive to learn","drive to comprehend"]],
+["drive to defend","Four Drive Theory: the drive to protect what you have and seek fairness","L12","drive"],
+["performance-related pay","A bonus, commission or pay rise for meeting pre-set targets","L14","strat",["performance-related pay","performance related pay","prp"]],
+["career advancement","Giving employees the chance of promotion to a higher position","L14","strat"],
+["investment in training","Spending on improving employees' skills and knowledge","L14","strat",["investment in training","training"]],
+["support strategies","Help for work-related or personal issues affecting performance","L15","strat",["support strategies","support strategy","support"]],
+["sanction strategies","Negative consequences when employees do not meet expected standards","L15","strat",["sanction strategies","sanction strategy","sanctions","sanction"]],
+["on-the-job training","Training at the workplace while doing the job","L16","train",["on-the-job training","on the job training","on-the-job"]],
+["off-the-job training","Training away from the employee's normal work","L16","train",["off-the-job training","off the job training","off-the-job"]],
+["management by objectives","Manager and employee jointly agree goals, then review progress","L17","perf",["management by objectives","mbo"]],
+["appraisal","A formal, periodic review of an employee's performance","L17","perf",["appraisal","appraisals","performance appraisal"]],
+["self-evaluation","An employee assesses their own performance","L17","perf",["self-evaluation","self evaluation","self-assessment"]],
+["employee observation","A manager watches an employee at work to assess performance","L17","perf",["employee observation","observation"]],
+["resignation","An employee voluntarily ends their employment, usually for another job","L18","term"],
+["retirement","An employee voluntarily leaves, usually to leave the workforce","L18","term"],
+["redundancy","Employment ends because the job is no longer needed by anyone","L18","term"],
+["dismissal","Employment ends because of the employee's conduct or performance","L18","term"],
+["entitlement considerations","Payments and benefits an employee is legally owed when employment ends","L19","trans",["entitlement considerations","entitlements","entitlement"]],
+["transition considerations","Support to help a departing employee move to their next stage","L19","trans",["transition considerations","transition","transition support"]],
+["outplacement services","Career counselling and job-search help for departing staff","L19","trans",["outplacement services","outplacement"]],
+["union","An organisation that represents employees","L20","part",["union","trade union","unions"]],
+["employer association","An organisation that represents employers","L20","part",["employer association","employer associations"]],
+["Fair Work Commission","Australia's independent workplace relations tribunal","L20","part",["fair work commission","fwc","the fair work commission"]],
+["award","Sets minimum wages and conditions for an industry or occupation","L21","agree",["award","modern award","awards"]],
+["enterprise agreement","Pay and conditions negotiated at one workplace and approved by the FWC","L21","agree",["enterprise agreement","agreement","enterprise agreements"]],
+["grievance procedure","Steps for raising and resolving a complaint inside the business","L22","disp",["grievance procedure","grievance procedures"]],
+["mediation","A neutral third party helps the parties reach their own agreement","L22","disp"],
+["arbitration","An independent third party hears both sides and makes a binding decision","L22","disp"],
+["operations management","Managing the process of turning inputs into outputs","L23","ops"],
+["inputs","The resources used in production","L23","ipo",["inputs","input"]],
+["processes","The actions that transform inputs","L23","ipo",["processes","process"]],
+["outputs","The finished good or service","L23","ipo",["outputs","output"]],
+["intangible","Cannot be touched: true of a service","L24","ops"],
+["computer-aided design","Software used to design and test products on screen","L25","tech",["computer-aided design","computer aided design","cad"]],
+["computer-aided manufacturing","Computers controlling the machines that make a product","L25","tech",["computer-aided manufacturing","computer aided manufacturing","cam"]],
+["robotics","Programmable machines that carry out tasks, often repetitive or dangerous","L25","tech"],
+["forecasting","Predicting future demand, so the business knows what inputs it needs","L26","mat"],
+["master production schedule","A plan of what will be produced, how much, and when","L26","mat",["master production schedule","mps"]],
+["materials requirement planning","Calculating which materials are needed, how many, and when to order","L26","mat",["materials requirement planning","mrp","material requirements planning"]],
+["Just in Time","Materials arrive just as they are needed, so little stock is held","L26","mat",["just in time","jit","just-in-time"]],
+["quality control","Inspecting outputs against standards and removing defects","L27","qual",["quality control","qc"]],
+["quality assurance","Meeting set standards throughout production, often externally certified","L27","qual",["quality assurance","qa"]],
+["Total Quality Management","Every employee responsible for quality at every stage, with continuous improvement","L27","qual",["total quality management","tqm"]],
+["reduce","Waste strategy: use fewer resources in the first place","L28","waste",["reduce","reducing"]],
+["reuse","Waste strategy: use a material again without reprocessing it","L28","waste",["reuse","reusing","re-use"]],
+["recycle","Waste strategy: reprocess waste into new products or materials","L28","waste",["recycle","recycling"]],
+["pull","Lean strategy: production is triggered by actual customer demand","L29","lean",["pull","pull production"]],
+["one-piece flow","Lean strategy: products move through production one unit at a time","L29","lean",["one-piece flow","one piece flow"]],
+["takt","Lean strategy: the pace of production set to match customer demand","L29","lean",["takt","takt time"]],
+["zero defects","Lean strategy: building quality into every step so no faulty products are made","L29","lean",["zero defects","zero defect"]],
+["corporate social responsibility","Going beyond legal obligations to act in the interests of society and the environment","L30","csr",["corporate social responsibility","csr"]],
+["global sourcing","Buying inputs from overseas, then making the product locally","L31","glob",["global sourcing","global sourcing of inputs"]],
+["overseas manufacture","The business does its own manufacturing in another country","L31","glob",["overseas manufacture","overseas manufacturing"]],
+["global outsourcing","Paying a separate overseas business to do part of your operations","L31","glob",["global outsourcing","outsourcing"]],
+["proactive","Changing in anticipation, before a pressure is felt","L32","approach"],
+["reactive","Changing in response to a pressure that has already happened","L32","approach"],
+["key performance indicator","A measure tracked over time to assess performance against objectives","L33","kpi",["key performance indicator","kpi","kpis"]],
+["level of wastage","The amount of inputs and outputs discarded during production","L33","kpi",["level of wastage","wastage"]],
+["staff turnover","The proportion of staff who leave and must be replaced in a period","L33","kpi",["staff turnover","level of staff turnover","turnover"]],
+["absenteeism","The proportion of scheduled work time that staff are absent","L33","kpi",["absenteeism","rates of staff absenteeism","staff absenteeism"]],
+["net profit","What is left from revenue once all expenses are paid","L33","kpi",["net profit","net profit figures"]],
+["correlation","Two KPIs moving together, without showing that one causes the other","L34","kpi"],
+["driving force","Any pressure that supports, encourages or starts change","L35","force",["driving force","driving forces"]],
+["societal attitudes","Changing values and trends in society that shape what customers want","L35","force",["societal attitudes"]],
+["restraining force","Any pressure that prevents, slows or resists change","L36","force",["restraining force","restraining forces"]],
+["organisational inertia","A whole business's tendency to keep doing things the old way","L36","force",["organisational inertia","organizational inertia","inertia"]],
+["Force Field Analysis","Weighing driving against restraining forces before deciding to change","L37","lewin",["force field analysis","lewin's force field analysis","ffa"]],
+["weighting","Force Field Analysis: giving each force a score for its strength","L37","ffa"],
+["ranking","Force Field Analysis: ordering the forces and comparing the two sides","L37","ffa"],
+["lower cost","Porter: competing by producing at the lowest cost in the industry","L38","porter",["lower cost","cost leadership","low cost"]],
+["differentiation","Porter: offering something unique that customers value","L38","porter"],
+["redeployment of resources","Moving existing resources to where they are more useful","L40","resp",["redeployment of resources","redeployment"]],
+["cost cutting","Reducing the business's expenses","L40","resp",["cost cutting","cost-cutting","cutting costs"]],
+["innovation","Creating new or significantly improved products, services or processes","L41","resp"],
+["learning organisation","A business where people continually learn and improve so it can adapt to change","L43","senge",["learning organisation","learning organization"]],
+["systems thinking","Senge: seeing the business as a whole, where each part affects the others","L43","senge"],
+["mental models","Senge: the assumptions people hold about how things work","L43","senge",["mental models","mental model"]],
+["empowerment","Giving staff authority and involvement in how a change is carried out","L44","resist",["empowerment","empowering"]],
+["manipulation","Influencing staff with dishonest or selective information","L44","resist"],
+["threat","Warning staff of negative consequences if they don't accept change","L44","resist",["threat","threats"]],
+["unfreeze","Lewin's first step: showing why the old way must go","L45","lewin3",["unfreeze","unfreezing"]],
+["refreeze","Lewin's last step: embedding the change so it becomes normal","L45","lewin3",["refreeze","refreezing"]]
+].map(function(r){return {term:r[0],def:r[1],lesson:r[2],g:r[3],acc:r[4]||[r[0]]};});
+
+/* ---------- optional "Curious?" notes: never assessed, closed by default ---------- */
+var CURIOUS = {
+ "L1|Private limited vs public listed company":["What does “Pty” stand for?","<i>Pty</i> is short for <i>proprietary</i>, meaning privately owned. <i>Ltd</i> is short for <i>limited</i>, a reminder to anyone dealing with the company that its owners' liability is limited."],
+ "L4|Participative and laissez-faire":["Why a French name?","<i>Laissez-faire</i> is French for “let (people) do”. It was first used in the 1700s about economies, meaning governments should leave businesses alone. Management borrowed it for a manager who leaves decisions to staff."],
+ "L10|The five levels at work":["Did Maslow draw a pyramid?","Maslow set out his hierarchy in a 1943 paper, “A Theory of Human Motivation”. The famous pyramid drawing was popularised by later writers, not by Maslow himself."],
+ "L26|Managing materials":["Where did Just in Time come from?","JIT was developed at Toyota in Japan as part of the Toyota Production System, in the decades after the Second World War. Western manufacturers widely copied it from the 1980s."],
+ "L27|Three strategies":["What does ISO stand for?","The International Organization for Standardization chose “ISO” deliberately, from the Greek <i>isos</i>, “equal”, so that the short name is the same in every language rather than an English acronym."],
+ "L29|One-piece flow, takt, zero defects":["Why “takt”?","<i>Takt</i> is German for a beat, or a bar in music: the steady rhythm that keeps everyone together. In production it is the rhythm that keeps output in step with demand."],
+ "L37|The big idea":["Who was Lewin?","Kurt Lewin was a German-born psychologist who moved to the United States in the 1930s. His ideas about the forces acting on a group, and about unfreezing and refreezing, date from the 1940s."],
+ "L38|Strategic management":["Only two strategies?","Michael Porter set out his generic strategies in <i>Competitive Strategy</i> (1980). He also described a <i>focus</i> strategy: aiming at a narrow segment of the market. The study design names only lower cost and differentiation, so those are the two to use in the exam."],
+ "L43|The big idea":["Why “The Fifth Discipline”?","Peter Senge set out the learning organisation in his 1990 book <i>The Fifth Discipline</i>. The fifth discipline is systems thinking: the one that ties the other four together."]
+};
+
+/* ---------- "You can now…" after each lesson (credible, specific progress) ---------- */
+var CAN_NOW = {
+ L1:"tell the six types of business apart and answer identify, outline and describe questions.",
+ L2:"name the seven objectives, calculate market share, and keep efficiency and effectiveness apart.",
+ L3:"name the six stakeholder groups and explain a conflict between two of them.",
+ L4:"identify any of the five management styles from evidence in a case.",
+ L5:"judge which style suits a situation, and end an evaluate answer with an evidence-based judgement.",
+ L6:"tell a management skill from a style, and describe a skill in a case.",
+ L7:"analyse how a manager's style shapes the skills they rely on.",
+ L8:"distinguish official from real culture, with every difference referring to both.",
+ L9:"explain, link by link, how an HR strategy helps a named business objective.",
+ L10:"apply Maslow's hierarchy to motivate staff at the right level.",
+ L11:"apply Goal Setting Theory principles and link each to motivation.",
+ L12:"apply the Four Drive Theory, knowing that one drive can't make up for another.",
+ L13:"compare the three motivation theories with signposted similarities and differences.",
+ L14:"discuss PRP, career advancement and training as motivation strategies, without double dipping.",
+ L15:"propose and justify a motivation strategy using case evidence.",
+ CP1:"tell twelve command terms apart and answer each the way examiners expect.",
+ L16:"discuss on-the-job and off-the-job training, linked to a case.",
+ L17:"explain how a performance management strategy serves both the business and the employee.",
+ L18:"distinguish the four types of termination using technical language.",
+ L19:"compare entitlement and transition considerations, without the sick-leave trap.",
+ L20:"describe the role of each workplace participant, including the FWC.",
+ L21:"explain an advantage and a disadvantage of awards and enterprise agreements.",
+ L22:"describe grievance procedures, mediation and arbitration, and who decides in each.",
+ L23:"sort inputs, processes and outputs, and link operations to objectives.",
+ L24:"distinguish manufacturing from service operations.",
+ L25:"explain technology strategies, with efficiency and effectiveness kept separate.",
+ L26:"describe the four materials strategies and link them to inputs.",
+ L27:"propose and justify a quality strategy linked to outputs and effectiveness.",
+ L28:"explain how reduce, reuse and recycle cut waste.",
+ L29:"explain the four lean strategies without circular definitions, and keep pull apart from JIT.",
+ L30:"define CSR and outline a CSR consideration in operations.",
+ L31:"distinguish the three global considerations and respond to a prompt statement.",
+ L32:"analyse why a manager might take a proactive or a reactive approach.",
+ L33:"define all ten KPIs precisely and judge whether a change is favourable.",
+ L34:"interpret KPI data causally, not just as correlation.",
+ L35:"explain how a driving force creates pressure for a specific change.",
+ L36:"explain why and how a restraining force slows a change.",
+ L37:"apply Force Field Analysis the way VCAA describes it: all before the change begins.",
+ L38:"discuss Porter's two approaches, linked to a named KPI.",
+ L39:"explain why leadership matters in managing change.",
+ L40:"propose and justify a people or resource strategy in response to a KPI.",
+ L41:"evaluate an operations or global strategy as a response to a KPI.",
+ L42:"propose a strategy to close the gap between official and real culture.",
+ L43:"explain how Senge's principles build a positive culture for change.",
+ L44:"compare low-risk and high-risk strategies for overcoming resistance.",
+ L45:"apply Lewin's three steps, knowing refreeze embeds rather than evaluates.",
+ L46:"discuss the effects of change on stakeholders and the CSR considerations.",
+ L47:"evaluate a change using before-and-after KPI evidence."
+};
+
+if (typeof module !== "undefined") module.exports = { LESSONS, CONTENT_VERSION, GLOSSARY };
